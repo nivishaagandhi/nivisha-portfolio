@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nivisha Gandhi · AI Solutions Consultant</title>
+<meta name="claude:search" content="A one-page personal portfolio website for an AI solutions consultant. Visitors read her profile, projects, experience timeline and references, view her CV and get in touch. Dark theme with a faint grid, monospaced type, green accents and a circular portrait in the hero. Also: resume site, personal homepage, developer portfolio.">
+<meta name="description" content="Nivisha Gandhi, AI Solutions Consultant in Munich. GenAI applications, agentic workflows and applied AI for business and industrial data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0e1a; --bg-2:#141420; --card:#13121f; --line:rgba(255,255,255,.1);
+  --accent:#00ff99; --accent-dim:rgba(0,255,153,.12);
+  --text:#fff; --soft:rgba(255,255,255,.8); --muted:#a1a1aa; --faint:#737373;
+  --violet:#4f2bd9; --max:1240px;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--mono);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.accent{color:var(--accent)}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:700}
+.heading{font-size:clamp(2rem,4.2vw,3rem);text-align:center;font-weight:700;margin-bottom:56px}
+section{padding:90px 0;position:relative}
+
+/* grid background */
+.gridbg{position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%)}
+
+/* header */
+header{position:relative;z-index:20;padding:32px 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:1.9rem;font-weight:600}
+.logo span{color:var(--accent)}
+nav{display:flex;align-items:center;gap:32px}
+nav a{font-weight:500;transition:color .2s;padding-bottom:4px;border-bottom:2px solid transparent}
+nav a:hover,nav a.active{color:var(--accent);border-color:var(--accent)}
+.pill-btn{background:var(--accent);color:var(--bg);font-weight:600;padding:8px 20px;border-radius:999px;border:0!important;transition:transform .2s}
+.pill-btn:hover{color:var(--bg)!important;transform:translateY(-2px)}
+.burger{display:none;background:none;border:0;color:var(--accent);font-size:1.8rem;cursor:pointer}
+
+/* hero */
+.hero{padding:30px 0 70px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:40px;position:relative;z-index:1}
+.hero .kicker{font-size:1.2rem;margin-bottom:6px}
+.hero h1{font-size:clamp(2.6rem,6.2vw,5rem);font-weight:600;line-height:1.08}
+.badge{display:inline-flex;align-items:center;gap:10px;margin:28px 0 16px;padding:6px 14px 6px 6px;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;font-size:.84rem;color:var(--soft)}
+.badge i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent-dim);color:var(--accent);font-style:normal;font-size:.8rem;font-weight:700}
+.tagline{color:var(--soft);max-width:520px;margin:0 0 34px;line-height:1.9}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:22px}
+.outline-btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--accent);color:var(--accent);padding:12px 32px;border-radius:999px;text-transform:uppercase;font-weight:600;font-size:.9rem;letter-spacing:.08em;transition:all .25s}
+.outline-btn:hover{background:var(--accent);color:var(--bg)}
+.socials{display:flex;gap:14px}
+.socials a{width:40px;height:40px;border:1px solid var(--accent);border-radius:50%;display:grid;place-items:center;color:var(--accent);transition:all .25s}
+.socials a:hover{background:var(--accent);color:var(--bg)}
+.socials svg{width:18px;height:18px;fill:currentColor}
+
+.photo{position:relative;width:min(100%,460px);aspect-ratio:1;margin-left:auto}
+.photo img{position:absolute;inset:7%;width:86%;height:86%;border-radius:50%;object-fit:cover;object-position:center 22%;filter:saturate(.95)}
+.photo svg{position:absolute;inset:0;width:100%;height:100%}
+.ring{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;transform-origin:50% 50%;animation:ring 20s linear infinite alternate}
+@keyframes ring{0%{stroke-dasharray:24 10 0 0;transform:rotate(0)}50%{stroke-dasharray:16 25 92 72;transform:rotate(120deg)}100%{stroke-dasharray:4 250 22 22;transform:rotate(360deg)}}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:70px;position:relative;z-index:1}
+.stat{display:flex;align-items:center;gap:14px}
+.stat b{font-size:clamp(2.2rem,4vw,3.2rem);font-weight:800;line-height:1}
+.stat span{color:var(--soft);font-size:.92rem;line-height:1.35;max-width:150px}
+
+/* education */
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,380px));gap:18px;justify-content:center}
+.ecard{border:1px solid var(--line);border-radius:22px;padding:34px 32px;background:var(--card);transition:border-color .3s,transform .3s}
+.ecard:hover{border-color:rgba(0,255,153,.4);transform:translateY(-4px)}
+.ecard h3{font-size:1.05rem;font-weight:700;line-height:1.7}
+.ecard .date{color:var(--soft);font-size:.9rem}
+.ecard .grade{display:flex;justify-content:flex-end;gap:10px;color:var(--accent);margin:4px 0 22px}
+.ecard p{color:var(--muted);font-size:.9rem;margin:0}
+.title-ic{display:inline-flex;align-items:center;gap:12px}
+.title-ic svg{width:1em;height:1em;stroke:var(--accent)}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:minmax(120px,auto);grid-auto-flow:dense;gap:28px}
+.b{position:relative;overflow:hidden;border-radius:26px;border:1px solid var(--line);background:linear-gradient(90deg,var(--bg) 0%,var(--bg-2) 100%);padding:34px;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .25s}
+.b:hover > .inner{transform:translateX(8px)}
+.b .inner{position:relative;z-index:2;transition:transform .25s}
+.b h3{font-size:clamp(1.2rem,2.2vw,1.85rem);font-weight:700}
+.b small{display:block;color:#c1c2d3;font-weight:300;font-size:.88rem;margin-bottom:6px}
+.b1{grid-column:span 3;grid-row:span 4;min-height:520px;background:radial-gradient(circle at 75% 25%,rgba(0,255,153,.22),transparent 45%),radial-gradient(circle at 20% 90%,rgba(79,43,217,.55),transparent 55%),var(--bg-2)}
+.b2{grid-column:span 2;grid-row:span 2}
+.b3{grid-column:span 2;grid-row:span 2}
+.b4{grid-column:4/span 2;grid-row:span 2}
+.b5{grid-column:4/span 2;grid-row:span 2;justify-content:center;align-items:center;text-align:center;background:radial-gradient(circle at 50% 70%,rgba(255,170,90,.5),transparent 55%),linear-gradient(135deg,#4c1d95,#6d28d9 55%,#3b0764)}
+.b6{grid-column:1/span 3;grid-row:span 4;min-height:460px}
+.b1 .scatter{position:absolute;inset:0}
+.scatter-pt{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.6;box-shadow:0 0 14px var(--accent)}
+.hello span{position:absolute;color:rgba(255,255,255,.12);font-weight:500;user-select:none;pointer-events:none}
+.stackmap{position:absolute;right:20px;top:20px;bottom:20px;width:52%;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:center}
+.stackmap span{border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:8px;padding:8px 6px;text-align:center;font-size:.78rem;color:var(--soft)}
+.stackmap span:nth-child(3n){border-color:rgba(0,255,153,.35);color:var(--accent)}
+.copy-btn{margin-top:24px;display:inline-flex;align-items:center;gap:10px;background:#161a31;border:1px solid rgba(255,255,255,.3);color:#fff;padding:12px 22px;border-radius:12px;font-family:inherit;font-size:.9rem;cursor:pointer;transition:background .2s}
+.copy-btn:hover{background:#20264a}
+.code{position:absolute;right:0;bottom:0;width:60%;padding:18px 20px;background:rgba(10,10,18,.75);border-top-left-radius:16px;border:1px solid var(--line);font-size:.76rem;line-height:1.75;color:#c9c9d6;white-space:pre;overflow:hidden}
+.code .k{color:#c084fc}.code .s{color:var(--accent)}.code .c{color:#6b7280}.code .f{color:#fbbf24}
+.b6 .inner{align-self:flex-start;margin-bottom:auto;max-width:56%}
+.process{display:flex;flex-direction:column;gap:8px;position:absolute;right:22px;top:24px}
+.process span{font-size:.74rem;border:1px solid var(--line);border-radius:8px;padding:5px 10px;color:var(--soft);background:rgba(255,255,255,.04)}
+.process span:last-child{color:var(--bg);background:var(--accent);border-color:var(--accent);font-weight:600}
+.cert{margin-top:16px;display:inline-flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:rgba(255,255,255,.03);font-size:.8rem}
+.cert em{font-style:normal;color:var(--muted);font-size:.72rem}
+.cert em::before{content:"● ";color:var(--accent)}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,430px));gap:46px 28px;justify-content:center}
+.pcard{border:1px solid var(--line);border-radius:22px;background:var(--card);padding:18px;transition:transform .3s,border-color .3s}
+.pcard:hover{transform:translateY(-6px);border-color:rgba(0,255,153,.35)}
+.thumb{aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#1b1a2b;position:relative;display:grid;place-items:center}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb.light{background:#fff}
+.thumb.light img{object-fit:contain;padding:10px}
+.thumb.metric{background:radial-gradient(circle at 30% 20%,rgba(0,255,153,.25),transparent 50%),linear-gradient(135deg,#1e1b4b,#312e81 60%,#0f0e1a)}
+.thumb.metric.b{background:radial-gradient(circle at 70% 80%,rgba(0,255,153,.22),transparent 50%),linear-gradient(135deg,#0c3a5b,#0f7c86 70%,#0f0e1a)}
+.thumb .mbig{text-align:center}
+.thumb .mbig b{display:block;font-size:3.3rem;font-weight:800;color:var(--accent);line-height:1}
+.thumb .mbig span{font-size:.85rem;color:var(--soft)}
+.thumb .flow{position:absolute;bottom:14px;left:14px;right:14px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:.66rem}
+.thumb .flow i{font-style:normal;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:3px 7px;color:var(--soft);background:rgba(0,0,0,.25)}
+.pcard h3{font-size:1.25rem;margin:22px 4px 8px}
+.pcard p{color:var(--muted);margin:0 4px 18px;font-size:.92rem}
+.pfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 4px 4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:.7rem;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--soft)}
+.pfoot .where{color:var(--accent);font-size:.85rem;white-space:nowrap}
+.center{text-align:center}
+.ghost-pill{display:inline-flex;align-items:center;gap:8px;margin-top:46px;border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-size:.85rem;transition:border-color .2s}
+.ghost-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.ghost-pill:hover{border-color:var(--accent)}
+
+/* experience */
+.exp{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.xcard{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:22px;background:var(--card);padding:34px 30px;display:flex;gap:26px;align-items:center}
+.xcard::after{content:"";position:absolute;bottom:-40px;left:50%;width:140px;height:60px;transform:translateX(-50%);background:var(--accent);filter:blur(40px);opacity:.35;transition:opacity .3s}
+.xcard:hover::after{opacity:.7}
+.ic{flex:none;width:84px;height:84px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(135deg,#ec4899,#8b5cf6 55%,#f59e0b);box-shadow:0 10px 30px rgba(139,92,246,.35)}
+.ic svg{width:44px;height:44px;stroke:#fff;fill:none;stroke-width:1.6}
+.xcard h3{font-size:1.2rem;margin-bottom:8px}
+.xcard p{margin:0;font-size:.86rem;color:var(--soft);line-height:1.65}
+
+/* journey */
+.journey-intro{max-width:470px;margin:0 0 80px 8%}
+.journey-intro h2{font-size:clamp(1.8rem,3vw,2.3rem);font-weight:400;margin-bottom:14px}
+.journey-intro p{color:var(--soft);font-size:.95rem}
+.timeline{position:relative;max-width:1100px;margin:0 auto}
+.timeline::before{content:"";position:absolute;left:28px;top:12px;bottom:0;width:2px;background:linear-gradient(var(--line),var(--line) 85%,transparent)}
+.titem{display:grid;grid-template-columns:400px 1fr;gap:30px;padding-bottom:90px;position:relative}
+.titem .yr{display:flex;align-items:center;gap:22px;font-size:clamp(1.6rem,3vw,2.6rem);font-weight:700;color:#7a7a85;position:sticky;top:40px;align-self:start;padding-left:16px}
+.titem .yr::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:#2a2a35;border:7px solid #0a0a0f;box-shadow:0 0 0 2px #2a2a35;margin-left:0}
+.titem.in .yr{color:#fff}
+.titem.in .yr::before{background:var(--accent);box-shadow:0 0 0 2px var(--accent),0 0 18px var(--accent)}
+.titem .yr small{display:block;font-size:.85rem;color:var(--accent);font-weight:500;margin-top:4px}
+.tbody h4{margin:0 0 8px;font-size:1.05rem}
+.tbody h4 span{color:var(--muted);font-weight:400}
+.tbody p,.tbody li{color:#d4d4d4;font-size:.9rem;line-height:1.8}
+.tbody p{margin:0 0 14px}
+.tbody ul{list-style:none;padding:0;margin:0 0 14px}
+.tbody li::before{content:"✅ "}
+.tbody .imgs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.tbody .imgs img{border-radius:10px;background:#fff;aspect-ratio:4/3;object-fit:contain;padding:8px;width:100%}
+
+/* references */
+.refs{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.quote{border:1px solid var(--line);border-radius:22px;background:var(--card);padding:30px;display:flex;flex-direction:column}
+.quote blockquote{margin:0 0 20px;color:var(--soft);font-size:.92rem;line-height:1.85;flex:1}
+.quote blockquote::before{content:"“";display:block;font-size:3rem;line-height:.7;color:var(--accent)}
+.quote cite{font-style:normal;font-size:.82rem;color:var(--muted)}
+.quote cite b{display:block;color:#fff;font-size:.92rem}
+
+/* contact / footer */
+.talk{text-align:center;padding:120px 0 60px;overflow:hidden}
+.talk h2{font-size:clamp(2.2rem,4.5vw,3.2rem);margin-bottom:24px}
+.talk p{color:var(--soft);margin:0 auto 46px;max-width:720px}
+.talk .go{display:inline-flex;align-items:center;gap:10px;border:1px solid #6366f1;background:#13132a;padding:14px 32px;border-radius:12px;font-size:.92rem;transition:background .2s}
+.talk .go:hover{background:#1e1e44}
+.talk .second{display:inline-block;margin-top:56px;border:1px solid var(--accent);color:var(--accent);padding:11px 22px;border-radius:999px;transition:all .25s}
+.talk .second:hover{background:var(--accent);color:var(--bg)}
+footer{padding:30px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;font-size:.9rem}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.ring{animation:none;stroke-dasharray:24 10}html{scroll-behavior:auto}}
+
+@media (max-width:1024px){
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .b1,.b6{grid-column:span 2;min-height:380px}
+  .b2,.b3,.b4,.b5{grid-column:span 1}
+  .b6{grid-column:span 2}
+  .titem{grid-template-columns:260px 1fr}
+}
+@media (max-width:820px){
+  nav{display:none;position:absolute;top:90px;left:16px;right:16px;flex-direction:column;align-items:flex-start;gap:18px;background:var(--bg-2);border:1px solid var(--line);border-radius:18px;padding:22px}
+  nav.open{display:flex}
+  .burger{display:block}
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero .photo{order:-1;margin:0 auto;width:min(80%,340px)}
+  .badge{margin-left:auto;margin-right:auto}
+  .tagline{margin-left:auto;margin-right:auto}
+  .cta-row{justify-content:center}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .edu,.projects,.exp,.refs{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr}
+  .b1,.b2,.b3,.b4,.b5,.b6{grid-column:span 1;grid-row:auto;min-height:240px}
+  .b1{min-height:340px}
+  .b6{min-height:420px}
+  .b6 .inner{max-width:100%}
+  .code{width:100%;font-size:.68rem;position:absolute}
+  .stackmap{position:relative;inset:auto;width:100%;grid-template-columns:repeat(3,1fr);margin-bottom:22px}
+  .b3 .inner{max-width:100%!important}
+  .b3{justify-content:flex-start}
+  .thumb .mbig{margin-bottom:46px}
+  .thumb .mbig b{font-size:2.5rem}
+  .timeline::before{left:12px}
+  .titem{grid-template-columns:1fr;gap:16px;padding-bottom:60px}
+  .titem .yr{position:relative;top:0;padding-left:0}
+  .tbody{padding-left:44px}
+  .journey-intro{margin-left:0}
+  .xcard{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:480px){.stats{gap:28px}.stat{flex-direction:column;align-items:flex-start;gap:6px}.photo{width:85%}}
+</style>
+</head>
+<body>
+
+<div class="gridbg" style="position:fixed;z-index:0"></div>
+
+<header>
+  <div class="wrap">
+    <a href="#top" class="logo">Nivisha<span> .</span></a>
+    <button class="burger" aria-label="Menu" aria-expanded="false">≡</button>
+    <nav>
+      <a href="#top" class="active">Professional</a>
+      <a href="#projects">Projects</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+      <a href="assets/Nivisha_Gandhi_CV.pdf" target="_blank" rel="noopener" class="pill-btn">Download CV ↓</a>
+    </nav>
+  </div>
+</header>
+
+<main style="position:relative;z-index:1">
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker">AI Solutions Consultant</div>
+        <h1>Hello I'm<br><span class="accent">Nivisha<br>Gandhi</span></h1>
+        <div class="badge"><i>AI</i>BMW Group alumna · M.Sc. University of Bonn</div>
+        <p class="tagline">Applied AI, from sensor to boardroom. GenAI applications, agentic workflows &amp; business-ready delivery | Munich</p>
+        <div class="cta-row">
+          <a class="outline-btn" href="assets/Nivisha_Gandhi_CV.pdf" target="_blank" rel="noopener">View CV ›</a>
+          <div class="socials">
+            <a href="https://www.linkedin.com/in/nivishaagandhi" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.5-2.25 3.1V21H9z"/></svg></a>
+            <a href="mailto:nivishaagandhi@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.4 7H4v.4l8 5.6 8-5.6V7h-.4z"/></svg></a>
+            <a href="assets/Nivisha_Gandhi_CV.pdf" target="_blank" rel="noopener" aria-label="CV"><svg viewBox="0 0 24 24"><path d="M6 2h8l6 6v14H6zM13 3.5V9h5.5zM8 13h10v1.5H8zm0 3h10v1.5H8z"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="photo">
+        <img src="assets/portrait.jpg" alt="Portrait of Nivisha Gandhi">
+        <svg viewBox="0 0 506 506" aria-hidden="true"><circle class="ring" cx="253" cy="253" r="250"/></svg>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>4+</b><span>years in data, analytics &amp; AI</span></div>
+      <div class="stat"><b>89<small style="font-size:.5em">%</small></b><span>mIoU, drone terrain segmentation</span></div>
+      <div class="stat"><b>+4.2</b><span>PQ gain from my thesis model</span></div>
+      <div class="stat"><b data-count="20">20</b><span>BMW colleagues using my GenAI assistant</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="wrap">
+    <h2 class="heading reveal"><span class="title-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Education</span></h2>
+    <div class="edu">
+      <div class="ecard reveal">
+        <h3>B.Tech. Electronics &amp; Communication Engineering</h3>
+        <div class="date">2015 – 2019</div>
+        <div class="grade">🎓 First Division</div>
+        <p>SRM University, India · Top 10 percentile of class · Thesis: Autonomous guided robot using real-time sensor-based navigation</p>
+      </div>
+      <div class="ecard reveal">
+        <h3>M.Sc. Geodetic Engineering</h3>
+        <div class="date">Graduated 2024</div>
+        <div class="grade">🎓 Point Cloud Processing 1.0</div>
+        <p>University of Bonn, Germany · Mobile Sensing &amp; Robotics · Robot Learning 1.3 · Thesis with BMW Group</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHORT PROFILE / BENTO -->
+<section id="about">
+  <div class="wrap">
+    <h2 class="heading reveal">Short Profile</h2>
+    <div class="bento">
+      <div class="b b1 reveal">
+        <div class="scatter" aria-hidden="true"></div>
+        <div class="inner">
+          <small>LiDAR research → GenAI inside BMW → investment cases</small>
+          <h3>I build AI that works on real data, and explain it to the people who fund it</h3>
+        </div>
+      </div>
+
+      <div class="b b2 reveal">
+        <div class="hello" aria-hidden="true">
+          <span style="right:6%;top:12%;font-size:2rem">Hallo</span>
+          <span style="right:22%;bottom:10%;font-size:2.1rem">Hello</span>
+          <span style="left:6%;top:14%;font-size:1.5rem">नमस्ते</span>
+          <span style="right:10%;top:44%;font-size:1.2rem;opacity:.5">Servus</span>
+          <span style="left:40%;top:6%;font-size:1.1rem;opacity:.5">Grüß Gott</span>
+          <span style="left:8%;bottom:40%;font-size:1rem;opacity:.5">Moin</span>
+        </div>
+        <div class="inner"><small>India + Germany</small><h3>English C2 · German B1–B2</h3></div>
+      </div>
+
+      <div class="b b3 reveal">
+        <div class="stackmap" aria-hidden="true">
+          <span>RAG</span><span>LangGraph</span><span>Azure OpenAI</span>
+          <span>PyTorch</span><span>MCP</span><span>AWS</span>
+          <span>SQL</span><span>Tableau</span><span>Agents SDK</span>
+        </div>
+        <div class="inner" style="max-width:46%"><small>My primary stack</small><h3>GenAI, Perception</h3></div>
+      </div>
+
+      <div class="b b4 reveal">
+        <div class="process" aria-hidden="true"><span>Listen</span><span>Find the pain</span><span>Business case</span><span>Pilot</span><span>Prove value</span></div>
+        <div class="inner" style="max-width:58%">
+          <h3>Business first, technology second</h3>
+          <div class="cert"><b style="font-size:.82rem">Consulting · Pre-sales · Demos</b><em>Pilots → investment cases</em></div>
+        </div>
+      </div>
+
+      <div class="b b5 reveal">
+        <div class="inner">
+          <h3>Do you want to ask a question?</h3>
+          <button class="copy-btn" data-email="nivishaagandhi@gmail.com"><span aria-hidden="true">⧉</span> <span class="lbl">Copy my email address</span></button>
+        </div>
+      </div>
+
+      <div class="b b6 reveal">
+        <div class="inner">
+          <small>The Inside Scoop</small>
+          <h3>Building industrial-data products at a Munich startup, open to AI consulting roles in Germany</h3>
+        </div>
+        <div class="code" aria-hidden="true"><span class="c"># answer questions over internal docs</span>
+<span class="k">def</span> <span class="f">ask</span>(question: str) -&gt; str:
+    docs = retriever.<span class="f">invoke</span>(question)
+    docs = <span class="f">apply_access_policy</span>(docs, user)
+    prompt = <span class="s">"Answer from context only:\n"</span>
+    <span class="k">return</span> llm.<span class="f">invoke</span>(prompt + <span class="f">fmt</span>(docs)
+        + question).content</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <h2 class="heading reveal">A small selection of <span class="accent">recent projects</span></h2>
+    <div class="projects">
+      <article class="pcard reveal">
+        <div class="thumb metric"><div class="mbig"><b>84–89%</b><span>mIoU on evaluation data</span></div>
+          <div class="flow"><i>LiDAR + camera</i><i>Fusion</i><i>Segmentation</i><i>Touchdown score</i></div></div>
+        <h3>Landing-site assessment</h3>
+        <p>LiDAR-camera fusion PoC for AVILUS’s autonomous drone, de-risking a full-size build in 6 months</p>
+        <div class="pfoot"><div class="tags"><span>PyTorch</span><span>Fusion</span><span>LiDAR</span></div><span class="where">TUM ↗</span></div>
+      </article>
+      <article class="pcard reveal">
+        <div class="thumb metric b"><div class="mbig"><b>~20</b><span>users after a no-cost pilot</span></div>
+          <div class="flow"><i>Internal docs</i><i>Retrieval + security</i><i>Azure OpenAI</i><i>Answers</i></div></div>
+        <h3>GenAI Document Assistant</h3>
+        <p>RAG assistant built around BMW’s governance policies, replacing manual document search</p>
+        <div class="pfoot"><div class="tags"><span>RAG</span><span>LangChain</span><span>Azure</span></div><span class="where">BMW ↗</span></div>
+      </article>
+      <article class="pcard reveal">
+        <div class="thumb light"><img src="assets/panoptic.jpg" alt="Panoptic segmentation on LiDAR point clouds" loading="lazy"></div>
+        <h3>Multimodal Panoptic Segmentation</h3>
+        <p>Camera + LiDAR features fused in a transformer decoder: +4.2% PQ over the baseline (M.Sc. thesis)</p>
+        <div class="pfoot"><div class="tags"><span>Transformers</span><span>Point clouds</span></div><span class="where">BMW × Bonn ↗</span></div>
+      </article>
+      <article class="pcard reveal">
+        <div class="thumb"><img src="assets/kitti.jpg" alt="3D detection boxes on KITTI street scenes" loading="lazy"></div>
+        <h3>3D Detection from One Camera</h3>
+        <p>Objects as single centre key-points, camera-only, on the KITTI benchmark</p>
+        <div class="pfoot"><div class="tags"><span>Computer vision</span><span>KITTI</span></div><span class="where">Uni Bonn ↗</span></div>
+      </article>
+      <article class="pcard reveal">
+        <div class="thumb light"><img src="assets/shape.jpg" alt="Car model and completed point cloud" loading="lazy"></div>
+        <h3>Shape Completion from LiDAR</h3>
+        <p>Sparse scans completed into full vehicle shapes, from ShapeNet to KITTI</p>
+        <div class="pfoot"><div class="tags"><span>3D deep learning</span><span>LiDAR</span></div><span class="where">Uni Bonn ↗</span></div>
+      </article>
+      <article class="pcard reveal">
+        <div class="thumb metric"><div class="mbig"><b>10–15</b><span>EU markets</span></div>
+          <div class="flow"><i>Python</i><i>QuickSight</i><i>Athena</i><i>Tableau</i></div></div>
+        <h3>Pricing &amp; Sales Analytics</h3>
+        <p>Pricing dashboards at BMW and self-serve inventory analytics at 5V Strategy, cutting manual reporting by 20%</p>
+        <div class="pfoot"><div class="tags"><span>BI</span><span>SQL</span><span>CI/CD</span></div><span class="where">BMW · 5V ↗</span></div>
+      </article>
+    </div>
+    <div class="center"><a class="ghost-pill" href="assets/Nivisha_Gandhi_CV.pdf" target="_blank" rel="noopener">Read the full CV</a></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <h2 class="heading reveal">My <span class="accent">Experience</span></h2>
+    <div class="exp">
+      <div class="xcard reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/></svg></div>
+        <div><h3>AI Solutions Consultant</h3><p>Translating business needs into AI solutions, from discovery through pilot to investment case. Comfortable presenting to executives, running workshops and demos.</p></div>
+      </div>
+      <div class="xcard reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
+        <div><h3>GenAI Engineer</h3><p>RAG, agents and LangChain / LangGraph on Azure OpenAI, built within enterprise security and data-governance requirements.</p></div>
+      </div>
+      <div class="xcard reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="3.2"/><path d="M8 7l1.5-3h5L16 7"/></svg></div>
+        <div><h3>Perception &amp; Robotics</h3><p>LiDAR-camera fusion, point clouds and panoptic segmentation. Multi-camera data capture and ML-ready datasets for robot manipulation models.</p></div>
+      </div>
+      <div class="xcard reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <div><h3>Data &amp; BI Analyst</h3><p>Python / SQL / S3 pipelines, Athena, Tableau and QuickSight. Self-serve dashboards for stakeholders and 20% less manual reporting.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey">
+  <div class="wrap">
+    <div class="journey-intro reveal">
+      <h2>My journey report</h2>
+      <p>I’ve worked across research labs, a large enterprise and fast-moving startups, in both India and Germany. Here’s the timeline of how perception research turned into business-ready AI.</p>
+    </div>
+    <div class="timeline">
+      <div class="titem">
+        <div class="yr"><div>2026<small>Alpenklug · Agile Robots</small></div></div>
+        <div class="tbody reveal">
+          <h4>Lead AI Solutions Consultant <span>· Alpenklug, Munich (Nov 2026 – present)</span></h4>
+          <p>Joined a very small startup retrofitting older machines with sensors and turning their data into live dashboards, so existing equipment becomes smart without being replaced. I contribute across AI, product and customers, and represent the company at business events.</p>
+          <h4>Robotics Data Engineer <span>· Agile Robots (Aug – Nov 2026)</span></h4>
+          <p>Designed and ran multi-camera data capture and curated ML-ready multimodal datasets across manipulation stations, humanoid platforms and robotic arms, feeding perception and manipulation model training. Model quality starts with data quality.</p>
+        </div>
+      </div>
+      <div class="titem">
+        <div class="yr"><div>2025<small>TUM × AVILUS</small></div></div>
+        <div class="tbody reveal">
+          <h4>AI Engineer (Freelance) <span>· Technical University of Munich</span></h4>
+          <p>Delivered a LiDAR-camera fusion proof of concept for AVILUS’s defence-oriented autonomous drone platform in six months: terrain segmentation and touchdown-safety models reaching 84–89% mIoU, de-risking the investment decision for a full-size build. LiDAR sees flat ground, the camera tells water from grass. Fusion is what makes landing safe.</p>
+        </div>
+      </div>
+      <div class="titem">
+        <div class="yr"><div>2024<small>BMW Group · M.Sc.</small></div></div>
+        <div class="tbody reveal">
+          <h4>AI Engineer, M.Sc. Thesis Placement <span>· BMW Group (Oct 2023 – Sep 2024)</span></h4>
+          <ul>
+            <li>Multimodal panoptic segmentation: a transformer decoder with cross-modal attention, +4.2% PQ over the baseline</li>
+            <li>Prototyped an Azure OpenAI / LangChain knowledge assistant, adopted by ~20 colleagues after a no-cost pilot</li>
+            <li>Built a custom PDF chat assistant without OpenAI keys</li>
+            <li>Graduated M.Sc. Geodetic Engineering, University of Bonn</li>
+          </ul>
+          <div class="imgs">
+            <img src="assets/decoder.jpg" alt="Transformer decoder architecture" loading="lazy">
+            <img src="assets/panoptic.jpg" alt="Panoptic segmentation results" loading="lazy">
+          </div>
+        </div>
+      </div>
+      <div class="titem">
+        <div class="yr"><div>2023<small>BMW Group</small></div></div>
+        <div class="tbody reveal">
+          <h4>Advanced Analytics Intern <span>· BMW Group (Mar – Jul 2023)</span></h4>
+          <p>Built Python / QuickSight pricing dashboards supporting decisions across 10–15 EU markets, with analysis feeding the Future Sales Model. Data exploration in AWS Athena and SQL, data-quality checks and a reconciliation system in Python. Prototyped GenAI applications in a cross-functional Azure OpenAI hackathon.</p>
+        </div>
+      </div>
+      <div class="titem">
+        <div class="yr"><div>2022<small>5V Strategy · ENEA</small></div></div>
+        <div class="tbody reveal">
+          <h4>Business Intelligence Analyst <span>· 5V Strategy GmbH, BMW partner (Sep 2022 – Feb 2023)</span></h4>
+          <ul>
+            <li>AWS Athena / Tableau analytics giving stakeholders self-serve visibility into inventory and sales</li>
+            <li>Python / SQL / S3 pipelines and CI/CD workflows that cut manual reporting effort by 20%</li>
+            <li>Worked with business stakeholders to define reporting needs</li>
+          </ul>
+          <p>Earlier that summer: a 30-day collaboration with an ENEA research project team in Italy on energy-related project management.</p>
+        </div>
+      </div>
+      <div class="titem">
+        <div class="yr"><div>2021<small>University of Bonn</small></div></div>
+        <div class="tbody reveal">
+          <h4>Perception projects <span>· M.Sc. Mobile Sensing &amp; Robotics</span></h4>
+          <p>Shape completion from sparse LiDAR scans (ShapeNet → KITTI), then monocular 3D object detection on KITTI, representing objects as single centre key-points.</p>
+          <div class="imgs">
+            <img src="assets/shape.jpg" alt="Shape completion result" loading="lazy">
+            <img src="assets/kitti.jpg" alt="KITTI 3D detection result" loading="lazy" style="object-fit:cover;padding:0">
+          </div>
+        </div>
+      </div>
+      <div class="titem">
+        <div class="yr"><div>2019<small>SRM University</small></div></div>
+        <div class="tbody reveal">
+          <h4>B.Tech. Electronics &amp; Communication <span>· First Division</span></h4>
+          <p>Built an autonomous guided robot using real-time sensor-based navigation for my thesis, and graded 48/50 for a seminar on embedded systems. Early training included Big Data at GGSIPU, C++ at NIIT, research at Punj Lloyd and Eco Roots Foundation, and leading an annual celebration with 20+ volunteers.</p>
+        </div>
+      </div>
+      <div class="titem" style="padding-bottom:20px">
+        <div class="yr"><div>2012<small>Science Express</small></div></div>
+        <div class="tbody reveal">
+          <p>Volunteered on the Science Express Biodiversity Special, a Government of India “science on wheels” exhibition train, helping thousands of young visitors with hands-on experiments while still in school.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section id="references">
+  <div class="wrap">
+    <h2 class="heading reveal">Kind <span class="accent">words</span></h2>
+    <div class="refs">
+      <div class="quote reveal">
+        <blockquote>She identified closely with her tasks and worked with great commitment and initiative. Her pace of work was always above our expectations.</blockquote>
+        <cite><b>Dr. Tobias Bürger</b>Head of Data Platform, Automated Driving · BMW Group (translated from German)</cite>
+      </div>
+      <div class="quote reveal">
+        <blockquote>She has comprehensive specialist knowledge and well-founded expertise. She was highly valued by supervisors, colleagues and business partners.</blockquote>
+        <cite><b>Marc Paucke</b>Head of Advanced Analytics · BMW Group (translated from German)</cite>
+      </div>
+      <div class="quote reveal">
+        <blockquote>Her communicational and working skill on project management of energy related topics is quite impressive. She showed a deep understanding of AI principles and technologies.</blockquote>
+        <cite><b>Dr. Vinod Kumar Sharma</b>Senior Scientist · ENEA, Italy</cite>
+      </div>
+      <div class="quote reveal">
+        <blockquote>She has shown a high level of scientific curiosity and a strong aptitude for practical problem solving, among the top ten percentile of the class.</blockquote>
+        <cite><b>P. Harish Kumaar</b>Assistant Professor, ECE · SRM University</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="talk" id="contact">
+  <div class="gridbg"></div>
+  <div class="wrap" style="position:relative">
+    <h2 class="reveal">Let's <span class="accent">Talk</span></h2>
+    <p class="reveal">Looking for someone who can sit with engineers in the morning and explain it to someone with five minutes and a budget in the afternoon? Let’s meet virtually, or for a coffee in Munich.</p>
+    <a class="go reveal" href="mailto:nivishaagandhi@gmail.com">Let's get in touch ➤</a>
+    <div style="margin-top:14px;color:var(--muted);font-size:.9rem">nivishaagandhi@gmail.com</div>
+    <a class="second" href="https://www.linkedin.com/in/nivishaagandhi" target="_blank" rel="noopener">Connect on LinkedIn</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Nivisha Gandhi · Munich</span>
+    <div class="socials">
+      <a href="https://www.linkedin.com/in/nivishaagandhi" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.5-2.25 3.1V21H9z"/></svg></a>
+      <a href="mailto:nivishaagandhi@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.4 7H4v.4l8 5.6 8-5.6V7h-.4z"/></svg></a>
+      <a href="assets/Nivisha_Gandhi_CV.pdf" target="_blank" rel="noopener" aria-label="CV"><svg viewBox="0 0 24 24"><path d="M6 2h8l6 6v14H6zM13 3.5V9h5.5zM8 13h10v1.5H8zm0 3h10v1.5H8z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// mobile nav
+const burger=document.querySelector('.burger'),nav=document.querySelector('nav');
+burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+
+// reveal on scroll + timeline highlight
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const tio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{rootMargin:'-35% 0px -45% 0px'});
+document.querySelectorAll('.titem').forEach(el=>tio.observe(el));
+
+// copy email
+document.querySelectorAll('.copy-btn').forEach(b=>b.addEventListener('click',async()=>{
+  const l=b.querySelector('.lbl');
+  try{await navigator.clipboard.writeText(b.dataset.email);l.textContent='Email copied!'}
+  catch{location.href='mailto:'+b.dataset.email}
+  setTimeout(()=>l.textContent='Copy my email address',2200);
+}));
+
+// point-cloud sparkle in the big bento card
+const sc=document.querySelector('.scatter');
+if(sc){for(let i=0;i<70;i++){const d=document.createElement('i');d.className='scatter-pt';
+  const a=Math.random()*Math.PI*2,r=Math.pow(Math.random(),.6)*42;
+  d.style.left=(72+Math.cos(a)*r*.7)+'%';d.style.top=(32+Math.sin(a)*r*.55)+'%';
+  d.style.opacity=(.15+Math.random()*.6).toFixed(2);const s=2+Math.random()*5;d.style.width=d.style.height=s+'px';sc.appendChild(d)}}
+
+// nav active state
+const links=[...nav.querySelectorAll('a[href^="#"]')];
+const map={top:0,projects:1,journey:2,contact:3};
+const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=map[e.target.id];if(i!==undefined){links.forEach(l=>l.classList.remove('active'));links[i].classList.add('active')}}}),{rootMargin:'-40% 0px -55% 0px'});
+['projects','journey','contact'].forEach(id=>sio.observe(document.getElementById(id)));
+sio.observe(document.getElementById("top"));
+</script>
+</body>
+</html>
