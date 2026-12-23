@@ -2,7 +2,11 @@
 
 Personal website of Nivisha Gandhi, AI Solutions Consultant in Munich.
 
+**[View the live site](https://nivishaagandhi.github.io/nivisha-portfolio/)**
+
+**CV:** [English (PDF)](assets/Nivisha_Gandhi_CV.pdf) · [Deutsch (PDF)](assets/Nivisha_Gandhi_Lebenslauf.pdf)
+
 A static site: open `index.html` in a browser, or host the folder on any static host (Netlify, GitHub Pages, Cloudflare Pages).
 
 - `index.html`: the whole page (HTML, CSS and JS)
-- `assets/`: portrait, project images and CV
+- `assets/`: portrait, project images and CV (English and German)
