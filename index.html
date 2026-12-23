@@ -1165,4 +1165,10 @@ if(edu){const s=document.createElement('section');s.className='skl';s.innerHTML=
 document.querySelector('[data-v=me]').innerHTML=L('Personal','Persönlich');
 document.querySelector('[data-v=res]')?.remove();
 document.querySelector('#me').insertAdjacentHTML('beforeend',`<section class="soon"><h2>${L('Coming soon','Bald verfügbar')}</h2><p>${L('I am still writing this part.','Diesen Teil schreibe ich noch.')}</p></section>`)}</script>
+<script>
+/* CV links follow the page language: English CV or German Lebenslauf */
+(()=>{const r=document.documentElement,b='https://nivishaagandhi.github.io/nivisha-portfolio/assets/Nivisha_Gandhi_',
+f=()=>document.querySelectorAll('a[href*="/assets/Nivisha_Gandhi_"]').forEach(a=>a.href=b+(r.lang==='de'?'Lebenslauf':'CV')+'.pdf');
+f();addEventListener('load',f);new MutationObserver(f).observe(r,{attributes:true,attributeFilter:['lang']})})();
+</script>
 </body></html>
