@@ -1158,6 +1158,46 @@ if(edu){const s=document.createElement('section');s.className='skl';s.innerHTML=
 #pro .grid>.quote{display:flex;flex-direction:column;margin:0!important;translate:none!important;rotate:none!important;opacity:1!important;filter:none!important}
 #pro .grid>.quote>small{margin-top:auto!important;text-align:right!important;align-self:flex-end;width:80%}
 @media(max-width:700px){#pro .grid:has(>.quote){grid-template-columns:1fr!important}}</style>
+<style>/* buttons sit with the tagline, left of the photo; both sides mirror each other */
+.hero .hleft,.hero .hright{display:flex;flex-direction:column}
+.hero .hleft>.hl.hl,.hero .hleft>.row{box-sizing:border-box;width:100%;max-width:17.2rem}
+.hero .hleft>.hl.hl{margin:0 0 0 auto!important}
+.hero .hleft>.row{display:flex;gap:10px;margin:0 0 0 auto!important;padding-top:24px;position:relative}
+.hero .hleft>.row::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#7a3fc077)}
+.hero .hleft>.row>a{flex:1 1 0;display:flex;align-items:center;justify-content:center;text-align:center;margin:0!important;white-space:nowrap}
+@media(min-width:861px){.hero .hleft,.hero .hright{align-self:center;translate:0 -18px}
+ .hero .hleft>.hl.hl,.hero .hright>.who{height:11rem;box-sizing:border-box}
+ .hero .hleft>.row,.hero .hright>.where{height:9.2rem;box-sizing:border-box}
+ .hero .hleft>.hl.hl,.hero .hright>.who{min-height:9.4rem;display:flex;flex-direction:column;justify-content:flex-end;margin-bottom:0!important;padding-bottom:24px!important}
+ .hero .hleft>.row{padding-top:30px;min-height:8.6rem;align-items:flex-start}
+ .hero .hright>.where{margin-top:0!important;padding-top:30px!important;min-height:8.6rem}
+ .hero .hright .where::before{background:linear-gradient(90deg,#7a3fc077,transparent)!important}}
+@media(min-width:861px) and (max-width:1000px){.hero .hleft>.row{flex-direction:column}.hero .hleft>.row>a{flex:none;width:100%;box-sizing:border-box}}
+@media(max-width:860px){.hero .hleft>.hl.hl,.hero .hleft>.row{margin-left:auto!important;margin-right:auto!important}
+ .hero .hleft>.row{margin-top:20px!important;padding-top:0}.hero .hleft>.row::before{display:none}}</style>
+<script>{const l=document.querySelector('.hero .hleft'),r=document.querySelector('.hero .hright>.row');if(l&&r)l.append(r)}</script>
+<style>/* tagline arrives sooner */
+.hero .hl .lead2.wd.wd{animation-duration:.9s!important;animation-delay:.9s!important}
+.hero .hl .pair.wd.wd{animation-duration:.9s!important;animation-delay:1.5s!important}</style>
+<style>/* cards turn over: say so, and show it */
+.fliphint{display:flex;align-items:center;gap:14px;margin:-6px 0 26px;font:italic 1.15rem/1.4 'Times New Roman',Times,serif;color:#4b2d6b}
+.fliphint i{flex:none;width:24px;height:32px;border-radius:6px;background:linear-gradient(135deg,#9c145c,#7a3fc0);box-shadow:0 8px 16px -8px #4b2d6b;animation:fliphint 3.6s ease-in-out infinite}
+@keyframes fliphint{0%,30%{transform:perspective(120px) rotateY(0)}50%,80%{transform:perspective(120px) rotateY(180deg);background:linear-gradient(135deg,#0b6248,#4bb894)}100%{transform:perspective(120px) rotateY(360deg)}}
+.fliphint b{font-weight:700;color:#9c145c}.fliphint .touch{display:none}
+@media(hover:none){.fliphint .mouse{display:none}.fliphint .touch{display:inline}}
+@media(prefers-reduced-motion:reduce){.fliphint i{animation:none}}</style>
+<script>{const h=document.querySelector('#projects h2');const L=(e,d)=>`<span class="en">${e}</span><span class="de">${d}</span>`;
+h?.insertAdjacentHTML('afterend',`<p class="fliphint"><i aria-hidden="true"></i><span><b class="mouse">${L('Move your mouse over a card','Fahr mit der Maus über eine Karte')}</b><b class="touch">${L('Tap a card','Tipp eine Karte an')}</b> ${L('to see the story behind it.','und sieh, was dahintersteckt.')}</span></p>`)}</script>
+<style>/* phones: one tap turns the card, a second tap turns it back, no waiting */
+@media(hover:none){#projects .flip:hover .in3,#projects .flip:focus-within .in3{transform:none;transition-delay:0s!important}
+#projects .flip.on .in3{transform:rotateY(180deg);transition-delay:0s!important}
+#projects .flip:hover{translate:none;scale:1}}</style>
+<script>
+/* CV links follow the page language: English CV or German Lebenslauf */
+(()=>{const r=document.documentElement,b='https://nivishaagandhi.github.io/nivisha-portfolio/assets/Nivisha_Gandhi_',
+f=()=>document.querySelectorAll('a[href*="/assets/Nivisha_Gandhi_"]').forEach(a=>a.href=b+(r.lang==='de'?'Lebenslauf':'CV')+'.pdf');
+f();addEventListener('load',f);new MutationObserver(f).observe(r,{attributes:true,attributeFilter:['lang']})})();
+</script>
 <style>#me>*:not(.soon){display:none!important}#me{background:none!important}.legal2:empty{display:none}
 #me>.soon{min-height:60vh;display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 24px}
 .soon h2{font-style:italic;color:#7a3fc0}</style>
@@ -1165,10 +1205,4 @@ if(edu){const s=document.createElement('section');s.className='skl';s.innerHTML=
 document.querySelector('[data-v=me]').innerHTML=L('Personal','Persönlich');
 document.querySelector('[data-v=res]')?.remove();
 document.querySelector('#me').insertAdjacentHTML('beforeend',`<section class="soon"><h2>${L('Coming soon','Bald verfügbar')}</h2><p>${L('I am still writing this part.','Diesen Teil schreibe ich noch.')}</p></section>`)}</script>
-<script>
-/* CV links follow the page language: English CV or German Lebenslauf */
-(()=>{const r=document.documentElement,b='https://nivishaagandhi.github.io/nivisha-portfolio/assets/Nivisha_Gandhi_',
-f=()=>document.querySelectorAll('a[href*="/assets/Nivisha_Gandhi_"]').forEach(a=>a.href=b+(r.lang==='de'?'Lebenslauf':'CV')+'.pdf');
-f();addEventListener('load',f);new MutationObserver(f).observe(r,{attributes:true,attributeFilter:['lang']})})();
-</script>
 </body></html>
