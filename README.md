@@ -2,7 +2,7 @@
 
 Personal website of Nivisha Gandhi, AI Solutions Consultant in Munich.
 
-**[View the live site](https://nivishaagandhi.github.io/nivisha-portfolio/)**
+**[View the live site](https://nivishaagandhi.github.io/)**
 
 **CV:** [English CV (PDF)](assets/Nivisha_Gandhi_CV.pdf) · [Detailed CV (PDF)](assets/Nivisha_Gandhi_CV_Detailed.pdf) · [Deutsch (PDF)](assets/Nivisha_Gandhi_Lebenslauf.pdf)
 
